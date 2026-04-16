@@ -1,0 +1,146 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║                  🎓 PERSONAL STUDY AGENT - QUICK REFERENCE                    ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─ SETUP ─────────────────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  1. Edit .env file with your Vertex AI settings:                              │
+│     nano .env                                                                  │
+│     PROJECT_ID=your-google-project-id                                         │
+│     GOOGLE_APPLICATION_CREDENTIALS=gcloud.json                                │
+│                                                                                 │
+│  2. Install dependencies:                                                      │
+│     pip install -r requirements.txt                                            │
+│                                                                                 │
+│  3. Run tests to verify setup:                                                │
+│     python test_study_agent.py                                                 │
+│                                                                                 │
+│  4. Start the API server:                                                      │
+│     python -m app.main                                                         │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ API ENDPOINTS ─────────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  GET  /assistant/welcome              → Welcome message                       │
+│  POST /assistant/chat                 → Chat with tutor                       │
+│  POST /assistant/explain               → Get topic explanation                │
+│  POST /assistant/flashcards            → Generate flashcards                  │
+│  POST /assistant/quiz                  → Generate quiz questions              │
+│  POST /assistant/quiz/submit           → Submit quiz answers                  │
+│  GET  /assistant/progress              → View learning progress               │
+│                                                                                 │
+│  📍 Base URL: http://localhost:8000                                            │
+│  📖 API Docs: http://localhost:8000/docs                                       │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ PYTHON USAGE ──────────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  from app.services.agent import study_agent                                    │
+│                                                                                 │
+│  # Chat with the agent                                                         │
+│  response = study_agent.chat("Explain neural networks")                        │
+│  print(response.message)          # Conversational response                   │
+│  print(response.explanation)      # Detailed explanation                     │
+│  print(response.flashcards)       # Generated flashcards                     │
+│  print(response.quiz_questions)   # Generated quiz questions                 │
+│                                                                                 │
+│  # Direct function calls                                                       │
+│  from app.services.agent import explain_topic, generate_flashcards            │
+│                                                                                 │
+│  explanation = explain_topic("gravity")                                        │
+│  cards = generate_flashcards("gravity", num_cards=5)                          │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ CURL EXAMPLES ─────────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  # Get explanation                                                             │
+│  curl -X POST http://localhost:8000/assistant/explain \                       │
+│    -H "Content-Type: application/json" \                                      │
+│    -d '{"topic": "quantum computing"}'                                         │
+│                                                                                 │
+│  # Generate flashcards                                                         │
+│  curl -X POST http://localhost:8000/assistant/flashcards \                    │
+│    -H "Content-Type: application/json" \                                      │
+│    -d '{"topic": "machine learning"}'                                          │
+│                                                                                 │
+│  # Submit quiz answers                                                         │
+│  curl -X POST http://localhost:8000/assistant/quiz/submit \                   │
+│    -H "Content-Type: application/json" \                                      │
+│    -d '{"answers": ["A", "B", "C", "A"]}'                                     │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY FILES ─────────────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  📄 Core Files:                                                                │
+│     app/main.py                   → FastAPI application                       │
+│     app/services/agent.py          → Agent logic & capabilities               │
+│     app/services/database.py       → Data persistence                         │
+│     app/models/retail.py           → Pydantic data models                     │
+│     app/routers/assistant.py       → API endpoints                            │
+│                                                                                 │
+│  📚 Documentation:                                                             │
+│     README.md                      → Full documentation                       │
+│     IMPLEMENTATION_GUIDE.md        → What was built & how                     │
+│                                                                                 │
+│  🧪 Testing & Examples:                                                        │
+│     test_study_agent.py            → Test suite                               │
+│     examples.py                    → 5 usage examples                         │
+│                                                                                 │
+│  ⚙️  Configuration:                                                             │
+│     .env                           → API keys & settings                      │
+│     requirements.txt               → Python dependencies                      │
+│     pyproject.toml                 → Project config                           │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ COMMANDS REFERENCE ────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  python test_study_agent.py        Run comprehensive tests                    │
+│  python examples.py                Show 5 usage examples                      │
+│  python -m app.main                Start API server                           │
+│  bash setup.sh                     Automated setup                            │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ AGENT CAPABILITIES ────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  ✅ Explain Topics              → Break down complex topics simply           │
+│  ✅ Generate Flashcards         → Create Q&A cards for practice              │
+│  ✅ Generate Quizzes            → Multiple choice questions                  │
+│  ✅ Analyze Performance         → Score quizzes & identify weak areas        │
+│  ✅ Track Progress              → Maintain learning statistics               │
+│  ✅ Smart Recommendations       → Personalized study suggestions             │
+│  ✅ Conversation Memory         → Multi-turn chat support                    │
+│  ✅ Intent Detection            → Auto-detect user intentions                │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ TROUBLESHOOTING ───────────────────────────────────────────────────────────────┐
+│                                                                                 │
+│  ❌ "PROJECT_ID or GOOGLE_APPLICATION_CREDENTIALS not set"                  │
+│     → Edit .env and add your Google Cloud project ID and gcloud path          │
+│                                                                                 │
+│  ❌ "Module not found: google.cloud.aiplatform"                             │
+│     → Run: pip install -r requirements.txt                                    │
+│                                                                                 │
+│  ❌ "Port 8000 already in use"                                                │
+│     → Use different port or kill existing process                             │
+│                                                                                 │
+│  ❌ "Database file not found"                                                 │
+│     → Database auto-initializes on first run                                  │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║  🚀 Ready to learn? Start with: python test_study_agent.py                   ║
+║                                                                                ║
+║  📖 Full docs: See README.md or IMPLEMENTATION_GUIDE.md                       ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝

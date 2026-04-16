@@ -1,0 +1,27 @@
+{
+    "study_sessions": {
+        "session-001": {
+            "id": "session-001",
+            "topic": "Neural Networks",
+            "notes": "Introduction to deep learning and neural networks",
+            "explanation": null,
+            "flashcards_generated": 0,
+            "quiz_attempts": [],
+            "created_at": "2026-04-14T10:00:00",
+            "updated_at": "2026-04-14T10:00:00"
+        }
+    },
+    "flashcards": {},
+    "quiz_attempts": {},
+    "learning_progress": {
+        "progress-001": {
+            "id": "progress-001",
+            "total_sessions": 0,
+            "topics_studied": [],
+            "average_quiz_score": 0.0,
+            "weak_areas": {},
+            "strongest_topics": [],
+            "last_updated": "2026-04-14T10:00:00"
+        }
+    }
+}
