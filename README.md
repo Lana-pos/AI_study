@@ -25,8 +25,8 @@ This README is written for a Google Cloud / Vertex AI setup.
 ### 1. Clone the repository
 
 ```bash
-cd /home/spostica/AI_agent_study
-cd 42-Agent-workshop
+git clone https://github.com/Lana-pos/AI_study.git
+cd AI_study
 ```
 
 ### 2. Create a Google Cloud service account for Vertex AI
@@ -50,7 +50,7 @@ cd 42-Agent-workshop
 The file should be:
 
 ```text
-/home/spostica/AI_agent_study/42-Agent-workshop/gcloud.json
+./gcloud.json
 ```
 
 ### 4. Create your `.env` file
